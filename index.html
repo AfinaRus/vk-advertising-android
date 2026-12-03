@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Интерактивный макет рекламных поверхностей Почты Mail для приложения Android. Вымышленные данные, сравнение текущей и предлагаемой сетки.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Почта Mail · Android · рекламный прототип</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="lab" aria-label="Управление прототипом">
+      <div class="lab-heading"><span class="lab-logo">@</span><div><h1>Почта Mail <span>Android App</span></h1><p>Интерактивный макет</p></div><button id="settings-toggle" class="settings-toggle" aria-expanded="false" aria-controls="lab-settings">Сценарии</button></div>
+      <div class="variants" role="group" aria-label="Сравнение вариантов"><button id="before" aria-pressed="false">Сейчас</button><button id="after" aria-pressed="true">Предлагаем</button></div>
+      <div id="lab-settings">
+        <label class="field">Гипотеза<select id="scenario"><option value="all">Все изменения · общая сетка</option><option value="mascot">1 · Таргетированный котик</option><option value="native">2 · Позиции in-feed 2–3</option><option value="short">3 · Конец короткого списка</option><option value="send">4 · Перенос после отправки</option><option value="cap">5 · Частота halfscreen</option></select></label>
+        <p id="scenario-description" class="description"></p>
+        <label class="field">Сегмент для котика<select id="segment"><option value="pets">Интерес к питомцам · демо</option><option value="none">Нет подходящей кампании</option></select></label>
+        <label class="check"><input type="checkbox" id="short-list"> Короткий список без других рекламных контактов</label>
+        <label class="check"><input type="checkbox" id="incremental" checked> Допустим новый контакт после возврата</label>
+        <label class="field">Вход в приложение<select id="visit"><option value="repeat">Повторный · тестовый cap исчерпан</option><option value="first">Первый допустимый вход</option></select></label>
+        <div class="lab-actions"><button id="demonstrate">Показать изменение</button><button id="entry">Войти в приложение</button></div><div class="lab-actions"><button id="reset">Сбросить демо</button></div>
+        <p id="scenario-status" role="status" class="scenario-status"></p>
+        <details id="coverage"><summary>Проверка поверхностей и гипотез</summary><div id="coverage-body"></div></details>
+        <p class="fine-print">Реконструкция по скриншотам Android, не мобильный веб Почты. Письма и объявления вымышлены. Таргетинг моделируется выбранным сегментом; данные не отправляются.</p>
+        <p class="fine-print">Позиции вставок и частота — параметры демонстрации, а не утверждение о действующей конфигурации. Числа из закрытых материалов ВК здесь не используются.</p>
+        <a class="other-demo" href="https://afinarus.github.io/vk-advertising/" target="_blank" rel="noopener">Открыть отдельный макет мобильного веба</a>
+      </div>
+    </aside>
+    <main class="stage" aria-label="Макет приложения Android">
+      <div class="phone" id="phone">
+        <div class="status-bar" aria-hidden="true"><strong>9:41</strong><span>◀ ···</span><span class="status-right"><svg width="17" height="16" viewBox="0 0 17 16"><path d="M1 14h2V11H1zm4 0h2V8H5zm4 0h2V5H9zm4 0h2V1h-2z" fill="currentColor"/></svg> 4G <span class="battery">83</span></span></div>
+        <header class="app-header" id="app-header"></header>
+        <div id="canvas" class="canvas"><div id="mail-scroll" class="mail-scroll" tabindex="0" aria-label="Список писем"></div></div>
+        <div id="send-placement" class="send-placement" hidden></div>
+        <div id="mascot-dock" class="mascot-dock" hidden><button id="mascot" class="mascot" aria-label="Реклама: предложение для питомца"><img src="assets/cat.svg" alt="Рекламный котик"><span>Реклама</span></button><button id="dismiss-cat" class="dismiss-cat" aria-label="Закрыть рекламного персонажа">×</button></div>
+        <button id="compose" class="compose"><span id="compose-icon"></span><span>Compose</span></button>
+        <nav class="bottom-nav" id="bottom-nav" aria-label="Разделы приложения"></nav>
+        <div class="system-nav" aria-hidden="true"><span>■</span><span class="android-home"></span><span>◀</span></div>
+        <div id="overlay" class="overlay" hidden><div class="scrim" id="scrim"></div><section id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></section></div>
+        <div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-label="Папки почты"></div>
+      </div>
+      <div class="stage-note">Можно листать письма, искать, открывать папки и отправлять демо-письмо.</div>
+    </main>
+  </div>
+</body>
+</html>
